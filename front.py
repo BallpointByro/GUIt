@@ -25,27 +25,5 @@ TO NOTE:
 ########
 import tkinter as tk
 
-
-#################
-# Repo Directory
-###############
-repo = ""
-
-#############
-# GUIt Class
-###########
-# Where everything happens
-class guitFront:
-    def __init__(self):
-        # Initialise window
-        self.wn = tk.Tk()
-        self.wn.title("GUIt Frontend")
-        self.wn.geometry("800x450")
-        self.wn.mainloop()
-
-
-if __name__ == "__main__":
-    print("Running from terminal (called by author)")
-    guitFront()
-else:
-    print(f"Running from {__name__}")
+wn = tk.Tk()
+wn.title()
