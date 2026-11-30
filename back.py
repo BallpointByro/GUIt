@@ -43,5 +43,5 @@ def pull(directory: str):
         print("sp.CalledProcessError was raised")
         print("Presumed branch already up to date")
 
-def clone(directory: str):
-    pass # Extra work needed here.
+def clone(directory: str, url: str):
+    sp.run(["git", "clone", url], cwd=directory)

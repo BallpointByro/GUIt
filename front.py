@@ -25,6 +25,7 @@ TO NOTE:
 ##########
 # Modules
 ########
+from tkinter import simpledialog as sd
 from tkinter import filedialog as fd
 from pathlib import Path as ph
 import webbrowser as wb
@@ -81,13 +82,21 @@ pullButton.place(x=340, y=1)
 ################################
 # Clone - Sends a clone request
 ##############################
+def urlPrompt(master):
+   url = sd.askstring(parent=master, title="Enter GitHub URL:", prompt="Enter Repository URL", initialvalue="https://github.com/")
+   if url:
+       return url
+   else:
+       raise ValueError
+
 def clone():
     targetRepo = targetRepoEntry.get()
     print(f"Finding {targetRepo}")
 
     print("Clone Request send through back.py")
     target = getEntryValue()
-    bk.clone(target)
+    url = urlPrompt(wn)
+    bk.clone(target, url)
 
 cloneButton = tk.Button(wn, text="Clone", font=font, command=clone)
 cloneButton.place(x=270, y=1)
