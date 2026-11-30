@@ -1,14 +1,16 @@
 # GUIt
 ### /ˈɡuː.ɪt/
 Graphical Git.
-Frontend written in python before being re-written in Rust
+Frontend written in python before being re-written in Rust.
 Proof of Concept level
+
+<img src="/assets/README assets/Overview.png" />
+GUIt written in Python as a proof of concept.
 
 ## To do before running
 Run the two `gh auth` commands.
 `gh auth status`
 `gh auth login`
-
-### From there enter your login details and the program should run fine"
+Enter your login details and GUIt should work fine
 
 Thanks for reading!
