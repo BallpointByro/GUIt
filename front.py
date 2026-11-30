@@ -130,6 +130,7 @@ pushButton.place(x=330, y=250)
 ##############
 # 1. GitHub Button
 # 2. Website Button
+# 3. Info Button
 def githubRedirect():
     wb.open("https://github.com/BallpointByro/GUIt")
 githubButton = tk.Button(wn, text="GitHub", font=font, command=githubRedirect)
@@ -139,6 +140,11 @@ def websiteRedirect():
     wb.open("https://ballpointbyro.github.io/GUIt/")
 websiteButton = tk.Button(wn, text="Website", font=font, command=websiteRedirect)
 websiteButton.place(x=200, y=250)
+
+def openIssueRedirect():
+    pass
+issueButton = tk.Button(wn, text="Open Issue", font=font, command=openIssueRedirect)
+issueButton.place(x=280, y=110)
 
 ##############
 # Quit Button
