@@ -25,6 +25,8 @@ TO NOTE:
 ##########
 # Modules
 ########
+from pathlib import Path as ph
+from turtle import home
 import webbrowser as wb
 import tkinter as tk
 
@@ -47,13 +49,20 @@ targetRepoLabel = tk.Label(wn, text="Repository Directory Location: ", font=font
 targetRepoLabel.place(x=5, y=2)
 targetRepoEntry = tk.Entry(wn, font=entryFont)
 targetRepoEntry.place(x=5, y=30)
+homeDirectory = ph.home()
+targetRepoEntry.insert(0, homeDirectory)
+
+def getEntryValue():
+    value = targetRepoEntry.get()
+    return value
 
 ##############################
 # Pull - Sends a pull request
 ############################
 def pull():
     print("Pull Request sent through back.py")
-    bk.pull()
+    target = getEntryValue()
+    bk.pull(target)
 
 pullButton = tk.Button(wn, text="Pull", font=font, command=pull)
 pullButton.place(x=340, y=1)
@@ -66,6 +75,8 @@ def clone():
     print(f"Finding {targetRepo}")
 
     print("Clone Request send through back.py")
+    target = getEntryValue()
+    bk.clone(target)
 
 cloneButton = tk.Button(wn, text="Clone", font=font, command=clone)
 cloneButton.place(x=270, y=1)
@@ -88,7 +99,8 @@ def push():
     entryContents = commitTitleEntry.get()
     textContents = commitMessageText.get("1.0", "end-1c")
 
-    bk.push(commitMessage=f"{entryContents} - {textContents}")
+    target = getEntryValue()
+    bk.push(directory=target, commitMessage=f"{entryContents} - {textContents}")
 
 pushButton = tk.Button(wn, text="Push", font=font, command=push)
 pushButton.place(x=330, y=250)
