@@ -29,5 +29,6 @@ wn = tk.Tk()
 wn.title("GUIt")
 wn.geometry("400x900")
 
+c = tk.Canvas(wn, bg="lightblue")
 
 wn.mainloop()
