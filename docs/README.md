@@ -12,3 +12,4 @@ Run the two `gh auth` commands.
 ### From there enter your login details and the program should run fine"
 
 Thanks for reading!
+2
