@@ -92,4 +92,13 @@ def push():
 pushButton = tk.Button(wn, text="Push", font=font, command=push)
 pushButton.place(x=330, y=250)
 
+##############
+# Quit Button
+############
+def quit():
+    wn.quit()
+
+quitButton = tk.Button(wn, text="Quit", font=font, command=quit)
+quitButton.place(x=5, y=250)
+
 wn.mainloop()
