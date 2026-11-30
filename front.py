@@ -26,4 +26,8 @@ TO NOTE:
 import tkinter as tk
 
 wn = tk.Tk()
-wn.title()
+wn.title("GUIt")
+wn.geometry("400x900")
+
+
+wn.mainloop()
