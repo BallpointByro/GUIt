@@ -37,12 +37,13 @@ wn.geometry("400x900")
 
 # Font
 font = ("Aria", 12)
+entryFont = ("Helvetica", 10)
 
 ####################
 # Target Repo Entry
 ##################
 targetRepoLabel = tk.Label(wn, text="Repository Directory Location: ", font=font).place(x=5, y=2)
-targetRepoEntry = tk.Entry(wn)
+targetRepoEntry = tk.Entry(wn, font=entryFont).place(x=5, y=30)
 
 ##############################
 # Pull - Sends a pull request
@@ -59,6 +60,31 @@ pullButton = tk.Button(wn, text="Pull", font=font, command=pull).place(x=340, y=
 def clone():
     print("Clone Request send through back.py")
 
-cloneButton = tk.Button(wn, text="Clone", font=font, command=clone).place(x=300, y=1)
+cloneButton = tk.Button(wn, text="Clone", font=font, command=clone).place(x=270, y=1)
+
+##############################
+# Push - Sends a push request
+############################
+
+commitTitleLabel = tk.Label(wn, text="Commit Title:", font=font)
+commitTitleLabel.place(x=10, y=60)
+commitTitleEntry = tk.Entry(wn, font=entryFont)
+commitTitleEntry.place(x=10, y=90)
+
+commitMessageLabel = tk.Label(wn, text="Commit Message:", font=font)
+commitMessageLabel.place(x=10, y=120)
+commitMessageText = tk.Text(wn, width=53, height=5, font=entryFont)
+commitMessageText.place(x=10, y=150)
+
+def push():
+    global commitTitleEntry
+    global commitMessageText
+
+    entryContents = commitTitleEntry.get()
+    textContents = commitMessageText.get("1.0", "end-1c")
+
+    bk.push(commitMessage=f"{entryContents} - {textContents}")
+
+pushButton = tk.Button(wn, text="Push", font=font, command=push).place(x=330, y=250)
 
 wn.mainloop()
