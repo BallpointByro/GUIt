@@ -77,9 +77,6 @@ commitMessageText = tk.Text(wn, width=53, height=5, font=entryFont)
 commitMessageText.place(x=10, y=150)
 
 def push():
-    global commitTitleEntry
-    global commitMessageText
-
     entryContents = commitTitleEntry.get()
     textContents = commitMessageText.get("1.0", "end-1c")
 

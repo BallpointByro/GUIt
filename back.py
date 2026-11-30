@@ -41,13 +41,4 @@ def pull():
     except sp.CalledProcessError:
         print("Failed to run Git Pull.")
         print("sp.CalledProcessError was raised")
-
-
-# DEVELOPER: Just so I don't have to type everything out so many times
-if __name__ == "__main__":
-    a = input("Push/Pull > ")
-    if a == "Push":
-        b = input("Enter your commit message: ")
-        push(b)
-    else: # Presumably pull()
-        pull()
+        print("Presumed branch already up to date")
