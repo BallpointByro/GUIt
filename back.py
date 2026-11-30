@@ -29,17 +29,15 @@ import subprocess as sp
 # Standard push to repo
 def push(directory: str, commitMessage: str):
     print(f"TARGET DIRECTORY: {directory}")
-    #sp.run(["cd", directory])
-    sp.run(["git", "add", "."])
-    sp.run(["git", "commit", "-m", f"{commitMessage}"])
-    sp.run(["git", "push", "origin", "main"])
+    sp.run(["git", "add", "."], cwd=directory)
+    sp.run(["git", "commit", "-m", f"{commitMessage}"], cwd=directory)
+    sp.run(["git", "push", "origin", "main"], cwd=directory)
 
 
 # Pulls from main branch
 def pull(directory: str):
     try:
-        sp.run(["cd", directory])
-        sp.run(["git", "pull"])
+        sp.run(["git", "pull"], cwd=directory)
     except sp.CalledProcessError:
         print("Failed to run Git Pull.")
         print("sp.CalledProcessError was raised")
