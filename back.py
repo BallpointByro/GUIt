@@ -24,6 +24,7 @@ TO NOTE:
 ##########
 # Modules
 ########
+from pathlib import Path as ph
 import subprocess as sp
 
 # Standard push to repo
@@ -35,7 +36,12 @@ def push(commitMessage: str):
 
 # Pulls from main branch
 def pull():
-    sp.run(["git", "pull"], check=True)
+    try:
+        sp.run(["git", "pull"], check=True)
+    except sp.CalledProcessError:
+        print("Failed to run Git Pull.")
+        print("sp.CalledProcessError was raised")
+
 
 # DEVELOPER: Just so I don't have to type everything out so many times
 if __name__ == "__main__":
