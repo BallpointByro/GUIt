@@ -25,8 +25,8 @@ TO NOTE:
 ##########
 # Modules
 ########
+from tkinter import filedialog as fd
 from pathlib import Path as ph
-from turtle import home
 import webbrowser as wb
 import tkinter as tk
 
@@ -42,6 +42,9 @@ wn.geometry("400x300")
 font = ("Aria", 12)
 entryFont = ("Helvetica", 10)
 
+# Home Directory
+homeDirectory = ph.home()
+
 ####################
 # Target Repo Entry
 ##################
@@ -49,8 +52,16 @@ targetRepoLabel = tk.Label(wn, text="Repository Directory Location: ", font=font
 targetRepoLabel.place(x=5, y=2)
 targetRepoEntry = tk.Entry(wn, font=entryFont)
 targetRepoEntry.place(x=5, y=30)
-homeDirectory = ph.home()
-targetRepoEntry.insert(0, homeDirectory)
+
+def browseDirectory():
+   selectedFolder = fd.askdirectory(initialdir=homeDirectory, title="Select Git Repository")
+
+   if selectedFolder:
+       targetRepoEntry.delete(0, tk.END)
+       targetRepoEntry.insert(0, selectedFolder)
+
+findDirectoryButton = tk.Button(wn, text="Search", font=font, command=browseDirectory)
+findDirectoryButton.place(x=160, y=28)
 
 def getEntryValue():
     value = targetRepoEntry.get()
