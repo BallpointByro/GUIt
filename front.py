@@ -42,8 +42,10 @@ entryFont = ("Helvetica", 10)
 ####################
 # Target Repo Entry
 ##################
-targetRepoLabel = tk.Label(wn, text="Repository Directory Location: ", font=font).place(x=5, y=2)
-targetRepoEntry = tk.Entry(wn, font=entryFont).place(x=5, y=30)
+targetRepoLabel = tk.Label(wn, text="Repository Directory Location: ", font=font)
+targetRepoLabel.place(x=5, y=2)
+targetRepoEntry = tk.Entry(wn, font=entryFont)
+targetRepoEntry.place(x=5, y=30)
 
 ##############################
 # Pull - Sends a pull request
@@ -52,15 +54,20 @@ def pull():
     print("Pull Request sent through back.py")
     bk.pull()
 
-pullButton = tk.Button(wn, text="Pull", font=font, command=pull).place(x=340, y=1)
+pullButton = tk.Button(wn, text="Pull", font=font, command=pull)
+pullButton.place(x=340, y=1)
 
 ################################
 # Clone - Sends a clone request
 ##############################
 def clone():
+    targetRepo = targetRepoEntry.get()
+    print(f"Finding {targetRepo}")
+
     print("Clone Request send through back.py")
 
-cloneButton = tk.Button(wn, text="Clone", font=font, command=clone).place(x=270, y=1)
+cloneButton = tk.Button(wn, text="Clone", font=font, command=clone)
+cloneButton.place(x=270, y=1)
 
 ##############################
 # Push - Sends a push request
@@ -82,6 +89,7 @@ def push():
 
     bk.push(commitMessage=f"{entryContents} - {textContents}")
 
-pushButton = tk.Button(wn, text="Push", font=font, command=push).place(x=330, y=250)
+pushButton = tk.Button(wn, text="Push", font=font, command=push)
+pushButton.place(x=330, y=250)
 
 wn.mainloop()
