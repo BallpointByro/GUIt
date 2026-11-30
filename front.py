@@ -25,6 +25,7 @@ TO NOTE:
 ##########
 # Modules
 ########
+import webbrowser as wb
 import tkinter as tk
 
 # Third party imports
@@ -33,7 +34,7 @@ import back as bk
 # Set up window
 wn = tk.Tk()
 wn.title("GUIt")
-wn.geometry("400x900")
+wn.geometry("400x300")
 
 # Font
 font = ("Aria", 12)
@@ -91,6 +92,21 @@ def push():
 
 pushButton = tk.Button(wn, text="Push", font=font, command=push)
 pushButton.place(x=330, y=250)
+
+################
+# Misc. Buttons
+##############
+# 1. GitHub Button
+# 2. Website Button
+def githubRedirect():
+    wb.open("https://github.com/BallpointByro/GUIt")
+githubButton = tk.Button(wn, text="GitHub", font=font, command=githubRedirect)
+githubButton.place(x=110, y=250)
+
+def websiteRedirect():
+    wb.open("https://ballpointbyro.github.io/GUIt/")
+websiteButton = tk.Button(wn, text="Website", font=font, command=websiteRedirect)
+websiteButton.place(x=200, y=250)
 
 ##############
 # Quit Button
