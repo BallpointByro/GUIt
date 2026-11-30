@@ -142,7 +142,9 @@ websiteButton = tk.Button(wn, text="Website", font=font, command=websiteRedirect
 websiteButton.place(x=200, y=250)
 
 def openIssueRedirect():
-    pass
+    wb.open("https://github.com/BallpointByro/GUIt/issues/new")
+issueLabel = tk.Label(wn, text="Found a bug? Report it: ", font=font)
+issueLabel.place(x=190, y=80)
 issueButton = tk.Button(wn, text="Open Issue", font=font, command=openIssueRedirect)
 issueButton.place(x=280, y=110)
 
