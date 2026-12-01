@@ -37,6 +37,7 @@ def push(directory: str, commitMessage: str):
 # Pulls from main branch
 def pull(directory: str):
     try:
+        sp.run(["git", "config", "pull.rebase", "false"], cwd=directory) # May not be needed but there for clarity :3
         sp.run(["git", "pull"], cwd=directory)
     except sp.CalledProcessError:
         print("Failed to run Git Pull.")
