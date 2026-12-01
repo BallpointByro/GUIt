@@ -130,7 +130,7 @@ pushButton.place(x=330, y=250)
 ##############
 # 1. GitHub Button
 # 2. Website Button
-# 3. Info Button
+# 3. Issue Button
 def githubRedirect():
     wb.open("https://github.com/BallpointByro/GUIt")
 githubButton = tk.Button(wn, text="GitHub", font=font, command=githubRedirect)
