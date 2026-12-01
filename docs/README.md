@@ -2,7 +2,7 @@
 ### /ˈɡuː.ɪt/
 Graphical Git.
 Frontend written in python before being re-written in Rust.
-Proof of Concept level
+Proof of Concept level so far
 
 <img src="/assets/README assets/Overview.png" />
 GUIt written in Python as a proof of concept.
